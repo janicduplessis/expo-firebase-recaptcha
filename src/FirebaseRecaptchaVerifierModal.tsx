@@ -4,11 +4,12 @@ import {
   StyleSheet,
   Button,
   View,
-  SafeAreaView,
   Text,
   Modal,
   ActivityIndicator,
+  StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import FirebaseRecaptcha from './FirebaseRecaptcha';
 import { FirebaseAuthApplicationVerifier } from './FirebaseRecaptcha.types';
@@ -135,9 +136,12 @@ export default class FirebaseRecaptchaVerifierModal
     if (reject) {
       reject(new CodedError('ERR_FIREBASE_RECAPTCHA_CANCEL', 'Cancelled by user'));
     }
-    this.setState({
+    this.setState((state) => ({
       visible: false,
-    });
+      invisibleVerify: false,
+      invisibleLoaded: false,
+      invisibleKey: state.invisibleKey + 1,
+    }));
   };
 
   onDismiss = () => {
@@ -175,6 +179,7 @@ export default class FirebaseRecaptchaVerifierModal
           onRequestClose={this.cancel}
           onDismiss={this.onDismiss}>
           <SafeAreaView style={styles.modalContainer}>
+            <StatusBar barStyle="dark-content" />
             <View style={styles.header}>
               <Text style={styles.title}>{title}</Text>
               <View style={styles.cancel}>

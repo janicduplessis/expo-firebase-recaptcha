@@ -1,6 +1,7 @@
 import { CodedError } from 'expo-modules-core';
 import * as React from 'react';
-import { StyleSheet, Button, View, SafeAreaView, Text, Modal, ActivityIndicator, } from 'react-native';
+import { StyleSheet, Button, View, Text, Modal, ActivityIndicator, StatusBar, } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import FirebaseRecaptcha from './FirebaseRecaptcha';
 export default class FirebaseRecaptchaVerifierModal extends React.Component {
     static defaultProps = {
@@ -92,9 +93,12 @@ export default class FirebaseRecaptchaVerifierModal extends React.Component {
         if (reject) {
             reject(new CodedError('ERR_FIREBASE_RECAPTCHA_CANCEL', 'Cancelled by user'));
         }
-        this.setState({
+        this.setState((state) => ({
             visible: false,
-        });
+            invisibleVerify: false,
+            invisibleLoaded: false,
+            invisibleKey: state.invisibleKey + 1,
+        }));
     };
     onDismiss = () => {
         // onDismiss should be called when the user dismisses the
@@ -112,6 +116,7 @@ export default class FirebaseRecaptchaVerifierModal extends React.Component {
         {attemptInvisibleVerification && (<FirebaseRecaptcha {...otherProps} key={`invisible${invisibleKey}`} style={styles.invisible} onLoad={this.onInvisibleLoad} onError={this.onError} onVerify={this.onVerify} onFullChallenge={this.onFullChallenge} invisible verify={invisibleLoaded && invisibleVerify}/>)}
         <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={this.cancel} onDismiss={this.onDismiss}>
           <SafeAreaView style={styles.modalContainer}>
+            <StatusBar barStyle="dark-content"/>
             <View style={styles.header}>
               <Text style={styles.title}>{title}</Text>
               <View style={styles.cancel}>

@@ -37,7 +37,8 @@
     "expo-module-scripts": "^3.0.0"
   },
   "peerDependencies": {
-    "react-native-webview": "*"
+    "react-native-webview": "*",
+    "react-native-safe-area-context": "*"
   },
   "peerDependenciesMeta": {
     "react-native-webview": {

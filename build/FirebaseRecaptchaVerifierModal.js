@@ -1,6 +1,6 @@
 import { CodedError } from 'expo-modules-core';
 import * as React from 'react';
-import { StyleSheet, Button, View, Text, Modal, ActivityIndicator, StatusBar, } from 'react-native';
+import { StyleSheet, Button, View, Text, Modal, ActivityIndicator, StatusBar, Platform, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import FirebaseRecaptcha from './FirebaseRecaptcha';
 export default class FirebaseRecaptchaVerifierModal extends React.Component {
@@ -116,7 +116,7 @@ export default class FirebaseRecaptchaVerifierModal extends React.Component {
         {attemptInvisibleVerification && (<FirebaseRecaptcha {...otherProps} key={`invisible${invisibleKey}`} style={styles.invisible} onLoad={this.onInvisibleLoad} onError={this.onError} onVerify={this.onVerify} onFullChallenge={this.onFullChallenge} invisible verify={invisibleLoaded && invisibleVerify}/>)}
         <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={this.cancel} onDismiss={this.onDismiss}>
           <SafeAreaView style={styles.modalContainer}>
-            <StatusBar barStyle="dark-content"/>
+            {Platform.OS === 'android' && <StatusBar barStyle="dark-content"/>}
             <View style={styles.header}>
               <Text style={styles.title}>{title}</Text>
               <View style={styles.cancel}>

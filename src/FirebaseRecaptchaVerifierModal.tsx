@@ -8,6 +8,7 @@ import {
   Modal,
   ActivityIndicator,
   StatusBar,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -179,7 +180,7 @@ export default class FirebaseRecaptchaVerifierModal
           onRequestClose={this.cancel}
           onDismiss={this.onDismiss}>
           <SafeAreaView style={styles.modalContainer}>
-            <StatusBar barStyle="dark-content" />
+            {Platform.OS === 'android' && <StatusBar barStyle="dark-content" />}
             <View style={styles.header}>
               <Text style={styles.title}>{title}</Text>
               <View style={styles.cancel}>
